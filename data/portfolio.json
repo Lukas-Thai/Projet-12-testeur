@@ -1,18 +1,21 @@
 [
     {
-        "image": "image1.png",
+        "image": "projet-booki.webp",
+        "alt": "Aperçu du site Booki : logo Booki et chambre d'hôtel",
         "title": "Booki",
         "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
         "link": "#"
     },
     {
-        "image": "image2.png",
+        "image": "projet-mon-vieux-grimoire.webp",
+        "alt": "Aperçu du site Mon Vieux Grimoire : logo et piles de livres",
         "title": "Mon Vieux grimoire",
         "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
         "link": "#"
     },
     {
-        "image": "image3.png",
+        "image": "projet-kasa.webp",
+        "alt": "Aperçu du site Kasa : logo Kasa et salon d'un logement",
         "title": "Kasa",
         "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
         "link": "#"

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <!-- placeholder favicon: replace with the final logo -->
+    <rect width="64" height="64" rx="14" fill="#146c43" />
+    <text x="32" y="45" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="bold"
+        fill="#ffffff" text-anchor="middle">L</text>
+</svg>

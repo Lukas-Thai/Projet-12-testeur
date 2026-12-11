@@ -17,16 +17,28 @@
     padding-bottom: 4rem;
 }
 
+/* navbar background matches the hero so that links always have a solid background (contrast) */
+.navbarScroll {
+    background-color: #060616;
+}
 /* display background dark color on navbar scroll */
 .navbarScroll.navbarDark {
-    background-color: #5b5b5b;
+    background-color: #333333;
+}
+/* navbar links: #e6e6e6 instead of 55% white (ratio 10:1 instead of 3.3:1) */
+.navbar-dark .navbar-nav .nav-link {
+    color: #e6e6e6;
+}
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: #ffffff;
 }
 
-/* hero background image */
+/* hero background image (dark fallback color while the image loads) */
 .bgimage {
     height: 100vh;
     max-height: 900px;
-    background: url("images/image1.jpg");
+    background: #060616 url("images/banniere.webp");
     background-size: cover;
     position: relative;
 }
@@ -49,8 +61,7 @@
 /* about */
 .imageAboutPage {
     width: 100%;
-}
-.imageAboutPage {
+    height: auto;
     border-radius: 50%;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
@@ -68,16 +79,8 @@
 #skills p {
     text-align: center;
 }
-.skillsIcon {
-    font-size: 36px;
-    text-align: center;
-    width: 100%;
-}
 .card-title {
     text-align: center;
-}
-.card:hover .skillsIcon {
-    color: #008000;
 }
 .skillsText:hover {
     border: 1px solid #008000;
@@ -86,6 +89,19 @@
 /* portfolio */
 #portfolio p {
     text-align: center;
+}
+.portfolioContent .card-img-top {
+    height: auto;
+}
+/* darker green button: ratio 6.45:1 with white text instead of 4.53:1 */
+.btn-success {
+    background-color: #146c43;
+    border-color: #146c43;
+}
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #0f5132;
+    border-color: #0f5132;
 }
 
 /* contact */
@@ -97,5 +113,3 @@
 .contactColumn i {
     color: #198754;
 }
-
-/* footer */
