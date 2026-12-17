@@ -73,6 +73,15 @@ function createPortfolioFromJSON() {
             data.forEach((item, index) => {
                 const card = document.createElement("div");
                 card.classList.add("col-lg-4", "mt-4");
+
+                // Downloadable files get the "download" attribute, external links open in a new tab
+                let linkAttributes = "";
+                if (item.download) {
+                    linkAttributes = " download";
+                } else if (item.link.startsWith("http")) {
+                    linkAttributes = ' target="_blank" rel="noopener noreferrer"';
+                }
+
                 card.innerHTML = `
                     <div class="card portfolioContent">
                     <img class="card-img-top" src="images/${item.image}" alt="${item.alt}" width="800" height="317" loading="lazy">
@@ -80,7 +89,7 @@ function createPortfolioFromJSON() {
                         <h3 class="h4 card-title">${item.title}</h3>
                         <p class="card-text">${item.text}</p>
                         <div class="text-center">
-                            <a href="${item.link}" class="btn btn-success">Lien</a>
+                            <a href="${item.link}" class="btn btn-success"${linkAttributes}>${item.linkText}</a>
                         </div>
                     </div>
                 </div>
