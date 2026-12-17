@@ -34,6 +34,23 @@
     color: #ffffff;
 }
 
+/* mobile and tablet: the menu becomes a side drawer (offcanvas) */
+@media (max-width: 991.98px) {
+    .navbarOffcanvas {
+        width: min(80vw, 300px);
+        background-color: #060616;
+        color: #ffffff;
+    }
+    .navbarOffcanvas .offcanvas-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    /* larger touch targets */
+    .navbarOffcanvas .nav-link {
+        padding: 0.75rem 0;
+        font-size: 1.125rem;
+    }
+}
+
 /* hero background image (dark fallback color while the image loads) */
 .bgimage {
     height: 100vh;
@@ -42,12 +59,12 @@
     background-size: cover;
     position: relative;
 }
-/* text css above hero image*/
+/* text css above hero image (font size scales with the screen width) */
 .hero_title {
-    font-size: 4.5rem;
+    font-size: clamp(2rem, 8vw, 4.5rem);
 }
 .hero_desc {
-    font-size: 2rem;
+    font-size: clamp(1.25rem, 4vw, 2rem);
 }
 .hero-text {
     text-align: center;
@@ -65,10 +82,20 @@
     border-radius: 50%;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
+/* mobile and tablet: smaller centered photo above the text */
+@media (max-width: 991.98px) {
+    .imageAboutPage {
+        display: block;
+        max-width: 250px;
+        margin: 0 auto 2rem;
+    }
+}
 
 /* skills */
+/* min-height instead of a fixed height so that long texts never overflow on small screens */
 .skillsText.card {
-    height: 350px;
+    min-height: 350px;
+    height: 100%;
     cursor: pointer;
 }
 .skillsText img {
@@ -89,6 +116,9 @@
 /* portfolio */
 #portfolio p {
     text-align: center;
+}
+.portfolioContent {
+    height: 100%;
 }
 .portfolioContent .card-img-top {
     height: auto;
@@ -112,4 +142,25 @@
 }
 .contactColumn i {
     color: #198754;
+}
+/* long email address can wrap instead of overflowing */
+.contactColumn a {
+    overflow-wrap: anywhere;
+}
+
+/* mobile: tighter spacing between sections */
+@media (max-width: 575.98px) {
+    #about,
+    #skills,
+    #portfolio,
+    #contact {
+        margin-top: 2rem;
+        padding-top: 3rem;
+    }
+    #about h2,
+    #skills h2,
+    #portfolio h2,
+    #contact h2 {
+        margin-bottom: 1.5rem;
+    }
 }

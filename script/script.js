@@ -11,14 +11,18 @@ function handleNavbarScroll() {
     };
 }
 
-// Function to handle navbar collapse on small devices after a click
+// Function to close the side menu (offcanvas) on small devices after a click on a link
 function handleNavbarCollapse() {
-    const navLinks = document.querySelectorAll(".nav-item");
-    const menuToggle = document.getElementById("navbarSupportedContent");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const menu = document.getElementById("navbarOffcanvas");
 
     navLinks.forEach((link) => {
         link.addEventListener("click", () => {
-            new bootstrap.Collapse(menuToggle).toggle();
+            // The instance only exists once the menu has been opened on mobile
+            const offcanvas = bootstrap.Offcanvas.getInstance(menu);
+            if (offcanvas) {
+                offcanvas.hide();
+            }
         });
     });
 }
@@ -26,17 +30,18 @@ function handleNavbarCollapse() {
 // Function to dynamically create HTML elements from the JSON file
 function createSkillsFromJSON() {
     const container = document.querySelector("#skills .container");
-    let row = document.createElement("div");
-    row.classList.add("row");
+    // A single row: cards wrap automatically (1 per line on mobile, 2 on tablet, 3 on desktop)
+    const row = document.createElement("div");
+    row.classList.add("row", "justify-content-center");
 
     // Load the JSON file
     fetch("data/skills.json")
         .then((response) => response.json())
         .then((data) => {
             // Iterate through the JSON data and create HTML elements
-            data.forEach((item, index) => {
+            data.forEach((item) => {
                 const card = document.createElement("div");
-                card.classList.add("col-lg-4", "mt-4");
+                card.classList.add("col-md-6", "col-lg-4", "mt-4");
                 card.innerHTML = `
                     <div class="card skillsText">
                         <div class="card-body">
@@ -47,32 +52,26 @@ function createSkillsFromJSON() {
                     </div>
                 `;
 
-                // Append the card to the current row
                 row.appendChild(card);
-
-                // If the index is a multiple of 3 or it's the last element, create a new row
-                if ((index + 1) % 3 === 0 || index === data.length - 1) {
-                    container.appendChild(row);
-                    row = document.createElement("div");
-                    row.classList.add("row");
-                }
             });
+            container.appendChild(row);
         });
 }
 // Function to dynamically create HTML elements from the JSON file
 function createPortfolioFromJSON() {
     const container = document.querySelector("#portfolio .container");
-    let row = document.createElement("div");
-    row.classList.add("row");
+    // A single row: cards wrap automatically (1 per line on mobile, 2 on tablet, 3 on desktop)
+    const row = document.createElement("div");
+    row.classList.add("row", "justify-content-center");
 
     // Load the JSON file
     fetch("data/portfolio.json")
         .then((response) => response.json())
         .then((data) => {
             // Iterate through the JSON data and create HTML elements
-            data.forEach((item, index) => {
+            data.forEach((item) => {
                 const card = document.createElement("div");
-                card.classList.add("col-lg-4", "mt-4");
+                card.classList.add("col-md-6", "col-lg-4", "mt-4");
 
                 // Downloadable files get the "download" attribute, external links open in a new tab
                 let linkAttributes = "";
@@ -95,16 +94,9 @@ function createPortfolioFromJSON() {
                 </div>
                 `;
 
-                // Append the card to the current row
                 row.appendChild(card);
-
-                // If the index is a multiple of 3 or it's the last element, create a new row
-                if ((index + 1) % 3 === 0 || index === data.length - 1) {
-                    container.appendChild(row);
-                    row = document.createElement("div");
-                    row.classList.add("row");
-                }
             });
+            container.appendChild(row);
         });
 }
 
